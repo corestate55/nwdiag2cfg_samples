@@ -3,15 +3,15 @@
 - 入力: `diagrams.drawio.svg`（sha256: `a8d46f58f5ba8cd4`）
 - 対象タブ: 「物理・論理合成図_4C」
 - 補助タブ: 「論理構成図_4C」
-- 既定値ファイル: なし（すべてナレッジ v1.2.1 の既定値）
-- ツール: nwdiag2cfg 0.2.0（ナレッジ v1.2.1 準拠）
+- 既定値ファイル: なし（すべてナレッジ v1.3 の既定値）
+- ツール: nwdiag2cfg 0.3.0（ナレッジ v1.3 準拠）
 - 作成日: 2026-11-29
 
 ## 0. 要約
 
 - コンフィグ: 18 台（`configs/`）。無線AP・サーバーは対象外（9章）
-- 指摘: ERROR 5 / WARN 37 / INFO 15 件（review.md）
-- 未確定値（<TBD>）: 132 箇所（6章）
+- 指摘: ERROR 5 / WARN 37 / INFO 14 件（review.md）
+- 未確定値（<TBD>）: 112 箇所（6章）
 - 設計原則による描き漏れの補完: 1 箇所（2.5 節・7章）
 
 **ERROR の指摘**
@@ -199,8 +199,8 @@
 | os1-core01 | Te0/2 | access | 2 | 所属線【図】 |
 | os1-core01 | Te0/3 | trunk | 10-11 | 所属線【図】 |
 | os1-core01 | Te0/4 | trunk | 10-11 | 所属線【図】 |
-| os1-core01 | Te0/5 | trunk | 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 所属線【図】 |
-| os1-core02 | Gi0/1 | trunk | 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 冗長ペアの対称性【推測：対称性】 |
+| os1-core01 | Te0/5 | trunk | 9,300-399 | 所属線【図】 |
+| os1-core02 | Gi0/1 | trunk | 9,300-399 | 冗長ペアの対称性【推測：対称性】 |
 | os1-core02 | Po1（Te0/23,Te0/24） | trunk | 2,9-11,300-399 | 冗長ペアの対称性【推測：対称性】、設計原則・拠点比較で補完【推測：拠点比較】(6.6) |
 | os1-core02 | Te0/1 | access | 2 | 冗長ペアの対称性【推測：対称性】 |
 | os1-core02 | Te0/2 | access | 2 | 冗長ペアの対称性【推測：対称性】 |
@@ -209,13 +209,13 @@
 | os1-fmacc01 | Gi0/1 | access | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 所属線【図】 |
 | os1-fmacc01 | Gi0/3-20 | access | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 所属線【図】 |
 | os1-fmacc01 | Gi0/21 | access | 9 | 所属線【図】 |
-| os1-fmacc01 | Po1（Gi0/23,Gi0/24） | trunk | 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 所属線【図】 |
-| os1-fmacc01 | Te0/1 | trunk | 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 所属線【図】 |
+| os1-fmacc01 | Po1（Gi0/23,Gi0/24） | trunk | 9,300-399 | 所属線【図】 |
+| os1-fmacc01 | Te0/1 | trunk | 9,300-399 | 所属線【図】 |
 | os1-fmacc02 | Gi0/1 | access | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 冗長ペアの対称性【推測：対称性】 |
 | os1-fmacc02 | Gi0/3-20 | access | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 冗長ペアの対称性【推測：対称性】 |
 | os1-fmacc02 | Gi0/21 | access | 9 | 冗長ペアの対称性【推測：対称性】 |
-| os1-fmacc02 | Po1（Gi0/23,Gi0/24） | trunk | 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 冗長ペアの対称性【推測：対称性】 |
-| os1-fmacc02 | Te0/1 | trunk | 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 冗長ペアの対称性【推測：対称性】 |
+| os1-fmacc02 | Po1（Gi0/23,Gi0/24） | trunk | 9,300-399 | 冗長ペアの対称性【推測：対称性】 |
+| os1-fmacc02 | Te0/1 | trunk | 9,300-399 | 冗長ペアの対称性【推測：対称性】 |
 | os1-fw01 | Te0/1 | L3 | OS-INET | 所属線【図】 |
 | os1-fw01 | Te0/2 | access | 2 | 所属線【図】 |
 | os1-fw01 | Te0/3 | access | 2 | 所属線【図】 |
@@ -228,25 +228,25 @@
 | tk1-core01 | Po3（Te0/5,Te0/6） | trunk | 10-11,100-299 | 所属線【図】 |
 | tk1-core01 | Te0/1 | access | 2 | 所属線【図】 |
 | tk1-core01 | Te0/2 | access | 2 | 所属線【図】 |
-| tk1-core01 | Te0/7 | trunk | 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 所属線【図】 |
+| tk1-core01 | Te0/7 | trunk | 9,300-399 | 所属線【図】 |
 | tk1-core01 | Te0/22 | access | 9 | 所属線【図】 |
 | tk1-core02 | Mgmt | L3（vrf mgmt） | MGMT | Mgmt ポート（R12）【推測】 |
 | tk1-core02 | Po2（Te0/3,Te0/4） | trunk | 10-11,100-299 | 冗長ペアの対称性【推測：対称性】 |
 | tk1-core02 | Po3（Te0/5,Te0/6） | trunk | 10-11,100-299 | 冗長ペアの対称性【推測：対称性】 |
 | tk1-core02 | Te0/1 | access | 2 | 冗長ペアの対称性【推測：対称性】 |
 | tk1-core02 | Te0/2 | access | 2 | 冗長ペアの対称性【推測：対称性】 |
-| tk1-core02 | Te0/7 | trunk | 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 冗長ペアの対称性【推測：対称性】 |
+| tk1-core02 | Te0/7 | trunk | 9,300-399 | 冗長ペアの対称性【推測：対称性】 |
 | tk1-core02 | Te0/22 | access | 9 | 冗長ペアの対称性【推測：対称性】 |
 | tk1-core02 | Te0/23 | trunk | 2,10-11,100-399 | 冗長ペアの対称性【推測：対称性】 |
 | tk1-core02 | Te0/24 | trunk | 2,10-11,100-399 | 冗長ペアの対称性【推測：対称性】 |
 | tk1-fnacc01 | Gi0/1 | access | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 所属線【図】 |
 | tk1-fnacc01 | Gi0/3-20 | access | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 所属線【図】 |
-| tk1-fnacc01 | Po1（Gi0/23,Gi0/24） | trunk | 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 所属線【図】 |
-| tk1-fnacc01 | Te0/1 | trunk | 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 所属線【図】 |
+| tk1-fnacc01 | Po1（Gi0/23,Gi0/24） | trunk | 9,300-399 | 所属線【図】 |
+| tk1-fnacc01 | Te0/1 | trunk | 9,300-399 | 所属線【図】 |
 | tk1-fnacc01-dup2 | Gi0/1 | access | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 冗長ペアの対称性【推測：対称性】 |
 | tk1-fnacc01-dup2 | Gi0/3-20 | access | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 冗長ペアの対称性【推測：対称性】 |
-| tk1-fnacc01-dup2 | Po1（Gi0/23,Gi0/24） | trunk | 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 冗長ペアの対称性【推測：対称性】 |
-| tk1-fnacc01-dup2 | Te0/1 | trunk | 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 冗長ペアの対称性【推測：対称性】 |
+| tk1-fnacc01-dup2 | Po1（Gi0/23,Gi0/24） | trunk | 9,300-399 | 冗長ペアの対称性【推測：対称性】 |
+| tk1-fnacc01-dup2 | Te0/1 | trunk | 9,300-399 | 冗長ペアの対称性【推測：対称性】 |
 | tk1-fw01 | Te0/1 | L3 | TK-INET | 所属線【図】 |
 | tk1-fw01 | Te0/2 | access | 2 | 所属線【図】 |
 | tk1-fw01 | Te0/3 | access | 2 | 所属線【図】 |
@@ -332,7 +332,7 @@
 
 ```
 ! ==== os1-core01 ====
-! 生成: nwdiag2cfg 0.2.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
+! 生成: nwdiag2cfg 0.3.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
 ! 記法: Cisco IOS-XE（特定不能）
 ! <TBD:...> は投入前に置換が必要（configs.md の TBD 一覧）
 !
@@ -431,8 +431,7 @@ interface TenGigabitEthernet0/4
 interface TenGigabitEthernet0/5
  description to os1-fmacc01 Te0/1 [SFP+/LC 10GBASE-SR(OM3)]
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399
 !
 interface TenGigabitEthernet0/23
  description to os1-core02 Te0/23 [SFP+/LC 10GBASE-SR(OM3)]
@@ -470,7 +469,7 @@ end
 | 10 | Te0/2 access 2 | Te0/2 が EXT の横線に所属（所属線【図】）。対向 os1-rt01 Gi0/2 | 【図】 |  |
 | 11 | Te0/3 trunk 10-11 | Te0/3 が DMZ・COMMON の横線に所属（所属線【図】）。対向 tk1-svr101-dup2 eth1 | 【図】 |  |
 | 12 | Te0/4 trunk 10-11 | Te0/4 が DMZ・COMMON の横線に所属（所属線【図】）。対向 tk1-svr101-dup3 eth1 | 【図】 |  |
-| 13 | Te0/5 trunk 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | Te0/5 が OFFICE_Fn・MGMT の横線に所属（所属線【図】）。対向 os1-fmacc01 Te0/1。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】 |  |
+| 13 | Te0/5 trunk 9,300-399 | Te0/5 が OFFICE_Fn・MGMT の横線に所属（所属線【図】）。対向 os1-fmacc01 Te0/1 | 【図】 |  |
 | 14 | route 172.17.0.0/16 → 172.18.0.2 | 論理構成図の矢印「to東京」→ os1-rt01。next-hop は os1-rt01 の .2 | 【論】 |  |
 | 15 | route 0.0.0.0/0 → 172.18.0.1 | 論理構成図の矢印「default」→ os1-fw01。next-hop は os1-fw01 の .1 | 【論】 |  |
 
@@ -480,7 +479,7 @@ end
 
 ```
 ! ==== os1-core02 ====
-! 生成: nwdiag2cfg 0.2.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
+! 生成: nwdiag2cfg 0.3.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
 ! 記法: Cisco IOS-XE（特定不能）
 ! <TBD:...> は投入前に置換が必要（configs.md の TBD 一覧）
 !
@@ -552,8 +551,7 @@ interface Port-channel1
 interface GigabitEthernet0/1
  description to os1-fmacc02 Te0/1 [SFP+/LC 10GBASE-SR(OM3)]
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> ! WARN R-029
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399 ! WARN R-029
  ! 図のポート名のまま（冗長ペアの対称位置は Te0/5。誤記の可能性）
 !
 interface TenGigabitEthernet0/1
@@ -609,7 +607,7 @@ end
 | 5 | interface Vlan10 | 冗長ペアの os1-core01 と同じ構成（os1-core02 の箱では線が省略）。アドレス 172.18.2.0/24【図】。バッジ .2。vip .3（VRRP） | 【図】【推測】 | R-032, R-033 |
 | 6 | interface Vlan11 | 冗長ペアの os1-core01 と同じ構成（os1-core02 の箱では線が省略）。アドレス 172.18.3.0/24【図】。バッジ .2。vip .3（VRRP） | 【図】【推測】 | R-032, R-033 |
 | 7 | interface Vlan<TBD> | 冗長ペアの os1-core01 と同じ構成（os1-core02 の箱では線が省略）。アドレス 172.18.64.0/18【図】。バッジ .x+1（値が未確定なので <TBD>）。vip .3（VRRP） | 【図】【推測】 | R-032, R-033 |
-| 8 | Gi0/1 trunk 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | Gi0/1 が OFFICE_Fn・MGMT の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 os1-fmacc02 Te0/1。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】【推測：対称性】 | R-029 |
+| 8 | Gi0/1 trunk 9,300-399 | Gi0/1 が OFFICE_Fn・MGMT の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 os1-fmacc02 Te0/1 | 【図】【推測：対称性】 | R-029 |
 | 9 | Po1 trunk 2,9-11,300-399 | Po1 が DMZ・COMMON・OFFICE_Fn・MGMT・EXT の横線に所属（冗長ペアの対称性【推測：対称性】、設計原則・拠点比較で補完【推測：拠点比較】(6.6)）。Po 箱が Te0/23・Te0/24 にまたがる（R5）。対向 os1-core01 Te0/23, os1-core01 Te0/24。EXT は図に無いが補完: 冗長ペアの EXT はペア間に L2 経路を持つ（G-2）。FW・RT 経由だけでは成り立たない（G-1）。東京（tk1） のコア間は EXT を通す（G-3） | 【図】【推測：対称性】【推測：拠点比較】 | R-005 |
 | 10 | Te0/1 access 2 | Te0/1 が EXT の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 os1-fw01 Te0/3 | 【図】【推測：対称性】 |  |
 | 11 | Te0/2 access 2 | Te0/2 が EXT の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 os1-rt01 Gi0/3 | 【図】【推測：対称性】 |  |
@@ -624,7 +622,7 @@ end
 
 ```
 ! ==== os1-fmacc01 ====
-! 生成: nwdiag2cfg 0.2.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
+! 生成: nwdiag2cfg 0.3.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
 ! 記法: Cisco IOS-XE（特定不能）
 ! <TBD:...> は投入前に置換が必要（configs.md の TBD 一覧）
 !
@@ -643,14 +641,13 @@ interface Vlan9
 interface Port-channel1
  description to os1-fmacc02 Po1
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399
 !
 interface GigabitEthernet0/1
  description to os1-fmap01 Gi0/1 [RJ45 1000BASE-T(Cat6a)]
  switchport mode access
  switchport access vlan <TBD:OFFICE_Fn_VLAN@os1-fmacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ ! OFFICE_Fn は払い出し単位（フロア）ごとに1 VLAN なので access の VLAN は <TBD>（5.4）
  spanning-tree portfast
  power inline auto ! 【図】PoE（AP 接続）
 !
@@ -662,7 +659,7 @@ interface range GigabitEthernet0/3 - 20
  description to オフィス固定端末 x5-10 [RJ45 1000BASE-T(Cat6a)]
  switchport mode access
  switchport access vlan <TBD:OFFICE_Fn_VLAN@os1-fmacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ ! OFFICE_Fn は払い出し単位（フロア）ごとに1 VLAN なので access の VLAN は <TBD>（5.4）
  spanning-tree portfast
 !
 interface GigabitEthernet0/21
@@ -674,22 +671,19 @@ interface GigabitEthernet0/21
 interface GigabitEthernet0/23
  description to os1-fmacc02 Gi0/23 [RJ45 1000BASE-T(Cat6a)]
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399
  channel-group 1 mode active
 !
 interface GigabitEthernet0/24
  description to os1-fmacc02 Gi0/24 [RJ45 1000BASE-T(Cat6a)]
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399
  channel-group 1 mode active
 !
 interface TenGigabitEthernet0/1
  description to os1-core01 Te0/5 [SFP+/LC 10GBASE-SR(OM3)]
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399
 !
 ip default-gateway 172.18.1.3 ! 【推測】MGMT の VIP .3
 !
@@ -705,12 +699,12 @@ end
 | 1 | hostname os1-fmacc01 | Host 欄「os1-fmacc01 / C社 L2switch 1000-24」（cell 9BYiFAK1cGA9hBdD1Cum-521） | 【図】 | R-033 |
 | 2 | 記法（iosxe） | 図の Vendor Model「C社 L2switch 1000-24」は実在のベンダー名・型番として読めない。L2スイッチとして Catalyst 9200/9300 系 IOS-XE を採用（管理用 VRF の概念がある）。ポート名の形式（Te/Gi/Po）も Cisco 形式。機種確定後にポート番号体系・管理IF名・冗長化プロトコルの書式を見直す | 【推測】 |  |
 | 3 | interface Vlan9 | MGMT の色の IP バッジがある。アドレス 172.18.1.0/24【論】。バッジ .x（値が未確定なので <TBD>） | 【図】【論】 | R-033 |
-| 4 | Gi0/1 access <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | Gi0/1 が OFFICE_Fn の横線に所属（所属線【図】）。対向 os1-fmap01 Gi0/1。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】 |  |
+| 4 | Gi0/1 access <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | Gi0/1 が OFFICE_Fn の横線に所属（所属線【図】）。対向 os1-fmap01 Gi0/1。OFFICE_Fn は払い出し単位（フロア）ごとに1 VLAN なので access の VLAN は <TBD>（5.4） | 【図】 |  |
 | 5 | Gi0/2 shutdown | 図に「PoE予備」と明示（R14） | 【図】 |  |
-| 6 | Gi0/3-20 access <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | Gi0/3-20 が OFFICE_Fn の横線に所属（所属線【図】）。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】 |  |
+| 6 | Gi0/3-20 access <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | Gi0/3-20 が OFFICE_Fn の横線に所属（所属線【図】）。OFFICE_Fn は払い出し単位（フロア）ごとに1 VLAN なので access の VLAN は <TBD>（5.4） | 【図】 |  |
 | 7 | Gi0/21 access 9 | Gi0/21 が MGMT の横線に所属（所属線【図】）。対向 tk1-svr101-dup2 BMC | 【図】 |  |
-| 8 | Po1 trunk 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | Po1 が MGMT・OFFICE_Fn の横線に所属（所属線【図】）。Po 箱が Gi0/23・Gi0/24 にまたがる（R5）。対向 os1-fmacc02 Gi0/23, os1-fmacc02 Gi0/24。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】 |  |
-| 9 | Te0/1 trunk 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | Te0/1 が MGMT・OFFICE_Fn の横線に所属（所属線【図】）。対向 os1-core01 Te0/5。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】 |  |
+| 8 | Po1 trunk 9,300-399 | Po1 が MGMT・OFFICE_Fn の横線に所属（所属線【図】）。Po 箱が Gi0/23・Gi0/24 にまたがる（R5）。対向 os1-fmacc02 Gi0/23, os1-fmacc02 Gi0/24 | 【図】 |  |
+| 9 | Te0/1 trunk 9,300-399 | Te0/1 が MGMT・OFFICE_Fn の横線に所属（所属線【図】）。対向 os1-core01 Te0/5 | 【図】 |  |
 | 10 | 管理（inband） | 管理セグメントの横線上にバッジだけがある → インバンド管理（SVI） | 【図】 |  |
 
 ### 3.4 os1-fmacc02（C社 L2switch 1000-24、L2SW）
@@ -719,7 +713,7 @@ end
 
 ```
 ! ==== os1-fmacc02 ====
-! 生成: nwdiag2cfg 0.2.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
+! 生成: nwdiag2cfg 0.3.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
 ! 記法: Cisco IOS-XE（特定不能）
 ! <TBD:...> は投入前に置換が必要（configs.md の TBD 一覧）
 !
@@ -738,14 +732,13 @@ interface Vlan9
 interface Port-channel1
  description to os1-fmacc01 Po1
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399
 !
 interface GigabitEthernet0/1
  description to os1-fmap02 Gi0/1 [RJ45 1000BASE-T(Cat6a)]
  switchport mode access
  switchport access vlan <TBD:OFFICE_Fn_VLAN@os1-fmacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ ! OFFICE_Fn は払い出し単位（フロア）ごとに1 VLAN なので access の VLAN は <TBD>（5.4）
  spanning-tree portfast
  power inline auto ! 【図】PoE（AP 接続）
 !
@@ -757,7 +750,7 @@ interface range GigabitEthernet0/3 - 20
  description to オフィス固定端末 x5-10 [RJ45 1000BASE-T(Cat6a)]
  switchport mode access
  switchport access vlan <TBD:OFFICE_Fn_VLAN@os1-fmacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ ! OFFICE_Fn は払い出し単位（フロア）ごとに1 VLAN なので access の VLAN は <TBD>（5.4）
  spanning-tree portfast
 !
 interface GigabitEthernet0/21
@@ -769,22 +762,19 @@ interface GigabitEthernet0/21
 interface GigabitEthernet0/23
  description to os1-fmacc01 Gi0/23 [RJ45 1000BASE-T(Cat6a)]
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399
  channel-group 1 mode active
 !
 interface GigabitEthernet0/24
  description to os1-fmacc01 Gi0/24 [RJ45 1000BASE-T(Cat6a)]
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399
  channel-group 1 mode active
 !
 interface TenGigabitEthernet0/1
  description to os1-core02 Gi0/1 [SFP+/LC 10GBASE-SR(OM3)]
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399
 !
 ip default-gateway 172.18.1.3 ! 【推測】MGMT の VIP .3
 !
@@ -800,12 +790,12 @@ end
 | 1 | hostname os1-fmacc02 | Host 欄「os1-fmacc02 / C社 L2switch 1000-24」（cell 9BYiFAK1cGA9hBdD1Cum-581） | 【図】 | R-033 |
 | 2 | 記法（iosxe） | 図の Vendor Model「C社 L2switch 1000-24」は実在のベンダー名・型番として読めない。L2スイッチとして Catalyst 9200/9300 系 IOS-XE を採用（管理用 VRF の概念がある）。ポート名の形式（Te/Gi/Po）も Cisco 形式。機種確定後にポート番号体系・管理IF名・冗長化プロトコルの書式を見直す | 【推測】 |  |
 | 3 | interface Vlan9 | MGMT の色の IP バッジがある。アドレス 172.18.1.0/24【論】。バッジ .x（値が未確定なので <TBD>） | 【図】【論】 | R-033 |
-| 4 | Gi0/1 access <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | Gi0/1 が OFFICE_Fn の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 os1-fmap02 Gi0/1。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】【推測：対称性】 |  |
+| 4 | Gi0/1 access <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | Gi0/1 が OFFICE_Fn の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 os1-fmap02 Gi0/1。OFFICE_Fn は払い出し単位（フロア）ごとに1 VLAN なので access の VLAN は <TBD>（5.4） | 【図】【推測：対称性】 |  |
 | 5 | Gi0/2 shutdown | 図に「PoE予備」と明示（R14） | 【図】 |  |
-| 6 | Gi0/3-20 access <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | Gi0/3-20 が OFFICE_Fn の横線に所属（冗長ペアの対称性【推測：対称性】）。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】【推測：対称性】 |  |
+| 6 | Gi0/3-20 access <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | Gi0/3-20 が OFFICE_Fn の横線に所属（冗長ペアの対称性【推測：対称性】）。OFFICE_Fn は払い出し単位（フロア）ごとに1 VLAN なので access の VLAN は <TBD>（5.4） | 【図】【推測：対称性】 |  |
 | 7 | Gi0/21 access 9 | Gi0/21 が MGMT の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 tk1-svr101-dup3 BMC | 【図】【推測：対称性】 |  |
-| 8 | Po1 trunk 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | Po1 が MGMT・OFFICE_Fn の横線に所属（冗長ペアの対称性【推測：対称性】）。Po 箱が Gi0/23・Gi0/24 にまたがる（R5）。対向 os1-fmacc01 Gi0/23, os1-fmacc01 Gi0/24。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】【推測：対称性】 |  |
-| 9 | Te0/1 trunk 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | Te0/1 が MGMT・OFFICE_Fn の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 os1-core02 Gi0/1。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】【推測：対称性】 |  |
+| 8 | Po1 trunk 9,300-399 | Po1 が MGMT・OFFICE_Fn の横線に所属（冗長ペアの対称性【推測：対称性】）。Po 箱が Gi0/23・Gi0/24 にまたがる（R5）。対向 os1-fmacc01 Gi0/23, os1-fmacc01 Gi0/24 | 【図】【推測：対称性】 |  |
+| 9 | Te0/1 trunk 9,300-399 | Te0/1 が MGMT・OFFICE_Fn の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 os1-core02 Gi0/1 | 【図】【推測：対称性】 |  |
 | 10 | 管理（inband） | 管理セグメントの横線上にバッジだけがある → インバンド管理（SVI） | 【図】 |  |
 
 ### 3.5 os1-fw01（C社 Firewall 3000、FW）
@@ -814,7 +804,7 @@ end
 
 ```
 ! ==== os1-fw01 ====
-! 生成: nwdiag2cfg 0.2.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
+! 生成: nwdiag2cfg 0.3.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
 ! 記法: Cisco ASA（特定不能）
 ! <TBD:...> は投入前に置換が必要（configs.md の TBD 一覧）
 !
@@ -877,7 +867,7 @@ end
 
 ```
 ! ==== os1-rt01 ====
-! 生成: nwdiag2cfg 0.2.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
+! 生成: nwdiag2cfg 0.3.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
 ! 記法: Cisco IOS-XE (ISR)（特定不能）
 ! <TBD:...> は投入前に置換が必要（configs.md の TBD 一覧）
 !
@@ -933,7 +923,7 @@ end
 
 ```
 ! ==== tk1-core01 ====
-! 生成: nwdiag2cfg 0.2.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
+! 生成: nwdiag2cfg 0.3.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
 ! 記法: Cisco IOS-XE（特定不能）
 ! <TBD:...> は投入前に置換が必要（configs.md の TBD 一覧）
 !
@@ -1085,8 +1075,7 @@ interface TenGigabitEthernet0/6
 interface TenGigabitEthernet0/7
  description to tk1-fnacc01 Te0/1 [SFP+/LC 10GBASE-SR(OM3)]
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> ! WARN R-012
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399 ! WARN R-012
 !
 interface TenGigabitEthernet0/22
  description to tk1-mgmt01 Gi0/2 [SFP+/RJ45 (10GB-T) 1000BASE-T(Cat6a)]
@@ -1132,7 +1121,7 @@ end
 | 12 | Po3 trunk 10-11,100-299 | Po3 が DMZ・COMMON・APx_PROD・APx_DEV の横線に所属（所属線【図】）。Po 箱が Te0/5・Te0/6 にまたがる（R5）。対向 tk1-sr1acc01-dup2 Te0/1, tk1-sr1acc01-dup2 Te0/2 | 【図】 | R-011 |
 | 13 | Te0/1 access 2 | Te0/1 が EXT の横線に所属（所属線【図】）。対向 tk1-fw01 Te0/2 | 【図】 |  |
 | 14 | Te0/2 access 2 | Te0/2 が EXT の横線に所属（所属線【図】）。対向 tk1-rt01 Gi0/2 | 【図】 |  |
-| 15 | Te0/7 trunk 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | Te0/7 が OFFICE_Fn・MGMT の横線に所属（所属線【図】）。対向 tk1-fnacc01 Te0/1。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】 | R-012 |
+| 15 | Te0/7 trunk 9,300-399 | Te0/7 が OFFICE_Fn・MGMT の横線に所属（所属線【図】）。対向 tk1-fnacc01 Te0/1 | 【図】 | R-012 |
 | 16 | Te0/22 access 9 | Te0/22 が MGMT の横線に所属（所属線【図】）。対向 tk1-mgmt01 Gi0/2 | 【図】 |  |
 | 17 | 管理（r12） | Mgmt ポートが管理SWにつながるが vrf 箱もバッジも無い → 管理 VRF に入れる（R12） | 【推測】 |  |
 | 18 | route 172.18.0.0/16 → 172.17.0.2 | 論理構成図の矢印「to 大阪」→ tk1-rt01。next-hop は tk1-rt01 の 2 | 【論】 |  |
@@ -1145,7 +1134,7 @@ end
 
 ```
 ! ==== tk1-core02 ====
-! 生成: nwdiag2cfg 0.2.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
+! 生成: nwdiag2cfg 0.3.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
 ! 記法: Cisco IOS-XE（特定不能）
 ! <TBD:...> は投入前に置換が必要（configs.md の TBD 一覧）
 !
@@ -1285,8 +1274,7 @@ interface TenGigabitEthernet0/6
 interface TenGigabitEthernet0/7
  description to tk1-fnacc01-dup2 Te0/1 [SFP+/LC 10GBASE-SR(OM3)]
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399
 !
 interface TenGigabitEthernet0/22
  description to tk1-mgmt02 Gi0/2 [SFP+/RJ45 (10GB-T) 1000BASE-T(Cat6a)]
@@ -1329,7 +1317,7 @@ end
 | 11 | Po3 trunk 10-11,100-299 | Po3 が DMZ・COMMON・APx_PROD・APx_DEV の横線に所属（冗長ペアの対称性【推測：対称性】）。Po 箱が Te0/5・Te0/6 にまたがる（R5）。対向 tk1-sr1acc02-dup2 Te0/1, tk1-sr1acc02-dup2 Te0/2 | 【図】【推測：対称性】 |  |
 | 12 | Te0/1 access 2 | Te0/1 が EXT の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 tk1-fw01 Te0/3 | 【図】【推測：対称性】 |  |
 | 13 | Te0/2 access 2 | Te0/2 が EXT の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 tk1-rt01 Gi0/3 | 【図】【推測：対称性】 |  |
-| 14 | Te0/7 trunk 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | Te0/7 が OFFICE_Fn・MGMT の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 tk1-fnacc01-dup2 Te0/1。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】【推測：対称性】 |  |
+| 14 | Te0/7 trunk 9,300-399 | Te0/7 が OFFICE_Fn・MGMT の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 tk1-fnacc01-dup2 Te0/1 | 【図】【推測：対称性】 |  |
 | 15 | Te0/22 access 9 | Te0/22 が MGMT の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 tk1-mgmt02 Gi0/2 | 【図】【推測：対称性】 |  |
 | 16 | Te0/23 trunk 2,10-11,100-399 | Te0/23 が EXT・DMZ・COMMON・APx_PROD・APx_DEV・OFFICE_Fn の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 tk1-core01 Te0/23 | 【図】【推測：対称性】 |  |
 | 17 | Te0/24 trunk 2,10-11,100-399 | Te0/24 が EXT・DMZ・COMMON・APx_PROD・APx_DEV・OFFICE_Fn の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 tk1-core01 Te0/24 | 【図】【推測：対称性】 |  |
@@ -1344,7 +1332,7 @@ end
 
 ```
 ! ==== tk1-fnacc01 ====
-! 生成: nwdiag2cfg 0.2.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
+! 生成: nwdiag2cfg 0.3.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
 ! 記法: Cisco IOS-XE（特定不能）
 ! <TBD:...> は投入前に置換が必要（configs.md の TBD 一覧）
 !
@@ -1363,14 +1351,13 @@ interface Vlan9
 interface Port-channel1
  description to tk1-fnacc01-dup2 Po1
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399
 !
 interface GigabitEthernet0/1
  description to tk1-f6ap01 Gi0/1 [RJ45 1000BASE-T(Cat6a)]
  switchport mode access
  switchport access vlan <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ ! OFFICE_Fn は払い出し単位（フロア）ごとに1 VLAN なので access の VLAN は <TBD>（5.4）
  spanning-tree portfast
  power inline auto ! 【図】PoE（AP 接続）
 !
@@ -1382,28 +1369,25 @@ interface range GigabitEthernet0/3 - 20
  description to オフィス固定端末 x5-10 [RJ45 1000BASE-T(Cat6a)]
  switchport mode access
  switchport access vlan <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ ! OFFICE_Fn は払い出し単位（フロア）ごとに1 VLAN なので access の VLAN は <TBD>（5.4）
  spanning-tree portfast
 !
 interface GigabitEthernet0/23
  description to tk1-fnacc01-dup2 Gi0/23 [RJ45 1000BASE-T(Cat6a)]
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399
  channel-group 1 mode active
 !
 interface GigabitEthernet0/24
  description to tk1-fnacc01-dup2 Gi0/24 [RJ45 1000BASE-T(Cat6a)]
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399
  channel-group 1 mode active
 !
 interface TenGigabitEthernet0/1
  description to tk1-core01 Te0/7 [SFP+/LC 10GBASE-SR(OM3)]
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399
 !
 ip default-gateway 172.17.1.3 ! 【推測】MGMT の VIP .3
 !
@@ -1419,11 +1403,11 @@ end
 | 1 | hostname tk1-fnacc01 | Host 欄「tk1-fnacc01 / C社 L2switch 1000-24」（cell 9BYiFAK1cGA9hBdD1Cum-374） | 【図】 | R-036, R-037 |
 | 2 | 記法（iosxe） | 図の Vendor Model「C社 L2switch 1000-24」は実在のベンダー名・型番として読めない。L2スイッチとして Catalyst 9200/9300 系 IOS-XE を採用（管理用 VRF の概念がある）。ポート名の形式（Te/Gi/Po）も Cisco 形式。機種確定後にポート番号体系・管理IF名・冗長化プロトコルの書式を見直す | 【推測】 |  |
 | 3 | interface Vlan9 | MGMT の色の IP バッジがある。アドレス 172.17.1.0/24【論】。バッジ .x（値が未確定なので <TBD>） | 【図】【論】 | R-036, R-037 |
-| 4 | Gi0/1 access <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | Gi0/1 が OFFICE_Fn の横線に所属（所属線【図】）。対向 tk1-f6ap01 Gi0/1。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】 |  |
+| 4 | Gi0/1 access <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | Gi0/1 が OFFICE_Fn の横線に所属（所属線【図】）。対向 tk1-f6ap01 Gi0/1。OFFICE_Fn は払い出し単位（フロア）ごとに1 VLAN なので access の VLAN は <TBD>（5.4） | 【図】 |  |
 | 5 | Gi0/2 shutdown | 図に「PoE予備」と明示（R14） | 【図】 |  |
-| 6 | Gi0/3-20 access <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | Gi0/3-20 が OFFICE_Fn の横線に所属（所属線【図】）。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】 |  |
-| 7 | Po1 trunk 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | Po1 が MGMT・OFFICE_Fn の横線に所属（所属線【図】）。Po 箱が Gi0/23・Gi0/24 にまたがる（R5）。対向 tk1-fnacc01-dup2 Gi0/23, tk1-fnacc01-dup2 Gi0/24。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】 |  |
-| 8 | Te0/1 trunk 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | Te0/1 が MGMT・OFFICE_Fn の横線に所属（所属線【図】）。対向 tk1-core01 Te0/7。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】 |  |
+| 6 | Gi0/3-20 access <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | Gi0/3-20 が OFFICE_Fn の横線に所属（所属線【図】）。OFFICE_Fn は払い出し単位（フロア）ごとに1 VLAN なので access の VLAN は <TBD>（5.4） | 【図】 |  |
+| 7 | Po1 trunk 9,300-399 | Po1 が MGMT・OFFICE_Fn の横線に所属（所属線【図】）。Po 箱が Gi0/23・Gi0/24 にまたがる（R5）。対向 tk1-fnacc01-dup2 Gi0/23, tk1-fnacc01-dup2 Gi0/24 | 【図】 |  |
+| 8 | Te0/1 trunk 9,300-399 | Te0/1 が MGMT・OFFICE_Fn の横線に所属（所属線【図】）。対向 tk1-core01 Te0/7 | 【図】 |  |
 | 9 | 管理（inband） | 管理セグメントの横線上にバッジだけがある → インバンド管理（SVI） | 【図】 |  |
 
 ### 3.10 tk1-fnacc01-dup2（C社 L2switch 1000-24、L2SW）
@@ -1432,7 +1416,7 @@ end
 
 ```
 ! ==== tk1-fnacc01-dup2 ====
-! 生成: nwdiag2cfg 0.2.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
+! 生成: nwdiag2cfg 0.3.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
 ! 記法: Cisco IOS-XE（特定不能）
 ! <TBD:...> は投入前に置換が必要（configs.md の TBD 一覧）
 !
@@ -1451,14 +1435,13 @@ interface Vlan9
 interface Port-channel1
  description to tk1-fnacc01 Po1
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399
 !
 interface GigabitEthernet0/1
  description to tk1-f6ap02 Gi0/1 [RJ45 1000BASE-T(Cat6a)]
  switchport mode access
  switchport access vlan <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ ! OFFICE_Fn は払い出し単位（フロア）ごとに1 VLAN なので access の VLAN は <TBD>（5.4）
  spanning-tree portfast
  power inline auto ! 【図】PoE（AP 接続）
 !
@@ -1470,28 +1453,25 @@ interface range GigabitEthernet0/3 - 20
  description to オフィス固定端末 x5-10 [RJ45 1000BASE-T(Cat6a)]
  switchport mode access
  switchport access vlan <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ ! OFFICE_Fn は払い出し単位（フロア）ごとに1 VLAN なので access の VLAN は <TBD>（5.4）
  spanning-tree portfast
 !
 interface GigabitEthernet0/23
  description to tk1-fnacc01 Gi0/23 [RJ45 1000BASE-T(Cat6a)]
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399
  channel-group 1 mode active
 !
 interface GigabitEthernet0/24
  description to tk1-fnacc01 Gi0/24 [RJ45 1000BASE-T(Cat6a)]
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399
  channel-group 1 mode active
 !
 interface TenGigabitEthernet0/1
  description to tk1-core02 Te0/7 [SFP+/LC 10GBASE-SR(OM3)]
  switchport mode trunk
- switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01>
- ! OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4）
+ switchport trunk allowed vlan 9,300-399
 !
 ip default-gateway 172.17.1.3 ! 【推測】MGMT の VIP .3
 !
@@ -1507,11 +1487,11 @@ end
 | 1 | hostname tk1-fnacc01-dup2 | Host 欄「tk1-fnacc01 / C社 L2switch 1000-24」（cell 9BYiFAK1cGA9hBdD1Cum-488）。同名の機器があるため仮称 | 【図】【推測】 | R-036, R-037 |
 | 2 | 記法（iosxe） | 図の Vendor Model「C社 L2switch 1000-24」は実在のベンダー名・型番として読めない。L2スイッチとして Catalyst 9200/9300 系 IOS-XE を採用（管理用 VRF の概念がある）。ポート名の形式（Te/Gi/Po）も Cisco 形式。機種確定後にポート番号体系・管理IF名・冗長化プロトコルの書式を見直す | 【推測】 |  |
 | 3 | interface Vlan9 | MGMT の色の IP バッジがある。アドレス 172.17.1.0/24【論】。バッジ .x（値が未確定なので <TBD>） | 【図】【論】 | R-036, R-037 |
-| 4 | Gi0/1 access <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | Gi0/1 が OFFICE_Fn の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 tk1-f6ap02 Gi0/1。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】【推測：対称性】 |  |
+| 4 | Gi0/1 access <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | Gi0/1 が OFFICE_Fn の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 tk1-f6ap02 Gi0/1。OFFICE_Fn は払い出し単位（フロア）ごとに1 VLAN なので access の VLAN は <TBD>（5.4） | 【図】【推測：対称性】 |  |
 | 5 | Gi0/2 shutdown | 図に「PoE予備」と明示（R14） | 【図】 |  |
-| 6 | Gi0/3-20 access <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | Gi0/3-20 が OFFICE_Fn の横線に所属（冗長ペアの対称性【推測：対称性】）。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】【推測：対称性】 |  |
-| 7 | Po1 trunk 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | Po1 が MGMT・OFFICE_Fn の横線に所属（冗長ペアの対称性【推測：対称性】）。Po 箱が Gi0/23・Gi0/24 にまたがる（R5）。対向 tk1-fnacc01 Gi0/23, tk1-fnacc01 Gi0/24。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】【推測：対称性】 |  |
-| 8 | Te0/1 trunk 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | Te0/1 が MGMT・OFFICE_Fn の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 tk1-core02 Te0/7。OFFICE_Fn は払い出し単位（フロア）の機器向けなので <TBD>（5.4） | 【図】【推測：対称性】 |  |
+| 6 | Gi0/3-20 access <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | Gi0/3-20 が OFFICE_Fn の横線に所属（冗長ペアの対称性【推測：対称性】）。OFFICE_Fn は払い出し単位（フロア）ごとに1 VLAN なので access の VLAN は <TBD>（5.4） | 【図】【推測：対称性】 |  |
+| 7 | Po1 trunk 9,300-399 | Po1 が MGMT・OFFICE_Fn の横線に所属（冗長ペアの対称性【推測：対称性】）。Po 箱が Gi0/23・Gi0/24 にまたがる（R5）。対向 tk1-fnacc01 Gi0/23, tk1-fnacc01 Gi0/24 | 【図】【推測：対称性】 |  |
+| 8 | Te0/1 trunk 9,300-399 | Te0/1 が MGMT・OFFICE_Fn の横線に所属（冗長ペアの対称性【推測：対称性】）。対向 tk1-core02 Te0/7 | 【図】【推測：対称性】 |  |
 | 9 | 管理（inband） | 管理セグメントの横線上にバッジだけがある → インバンド管理（SVI） | 【図】 |  |
 
 ### 3.11 tk1-fw01（C社 Firewall 3000、FW）
@@ -1520,7 +1500,7 @@ end
 
 ```
 ! ==== tk1-fw01 ====
-! 生成: nwdiag2cfg 0.2.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
+! 生成: nwdiag2cfg 0.3.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
 ! 記法: Cisco ASA（特定不能）
 ! <TBD:...> は投入前に置換が必要（configs.md の TBD 一覧）
 !
@@ -1583,7 +1563,7 @@ end
 
 ```
 ! ==== tk1-mgmt01 ====
-! 生成: nwdiag2cfg 0.2.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
+! 生成: nwdiag2cfg 0.3.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
 ! 記法: Cisco IOS-XE（特定不能）
 ! <TBD:...> は投入前に置換が必要（configs.md の TBD 一覧）
 !
@@ -1683,7 +1663,7 @@ end
 
 ```
 ! ==== tk1-mgmt02 ====
-! 生成: nwdiag2cfg 0.2.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
+! 生成: nwdiag2cfg 0.3.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
 ! 記法: Cisco IOS-XE（特定不能）
 ! <TBD:...> は投入前に置換が必要（configs.md の TBD 一覧）
 !
@@ -1783,7 +1763,7 @@ end
 
 ```
 ! ==== tk1-rt01 ====
-! 生成: nwdiag2cfg 0.2.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
+! 生成: nwdiag2cfg 0.3.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
 ! 記法: Cisco IOS-XE (ISR)（特定不能）
 ! <TBD:...> は投入前に置換が必要（configs.md の TBD 一覧）
 !
@@ -1839,7 +1819,7 @@ end
 
 ```
 ! ==== tk1-sr1acc01 ====
-! 生成: nwdiag2cfg 0.2.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
+! 生成: nwdiag2cfg 0.3.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
 ! 記法: Cisco IOS-XE（特定不能）
 ! <TBD:...> は投入前に置換が必要（configs.md の TBD 一覧）
 !
@@ -1944,7 +1924,7 @@ end
 
 ```
 ! ==== tk1-sr1acc01-dup2 ====
-! 生成: nwdiag2cfg 0.2.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
+! 生成: nwdiag2cfg 0.3.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
 ! 記法: Cisco IOS-XE（特定不能）
 ! <TBD:...> は投入前に置換が必要（configs.md の TBD 一覧）
 !
@@ -2049,7 +2029,7 @@ end
 
 ```
 ! ==== tk1-sr1acc02 ====
-! 生成: nwdiag2cfg 0.2.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
+! 生成: nwdiag2cfg 0.3.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
 ! 記法: Cisco IOS-XE（特定不能）
 ! <TBD:...> は投入前に置換が必要（configs.md の TBD 一覧）
 !
@@ -2154,7 +2134,7 @@ end
 
 ```
 ! ==== tk1-sr1acc02-dup2 ====
-! 生成: nwdiag2cfg 0.2.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
+! 生成: nwdiag2cfg 0.3.0 / 入力: diagrams.drawio.svg / タブ: 物理・論理合成図_4C
 ! 記法: Cisco IOS-XE（特定不能）
 ! <TBD:...> は投入前に置換が必要（configs.md の TBD 一覧）
 !
@@ -2295,8 +2275,9 @@ end
 | 7 | fhrp_group | vlan_id | グループ番号の規則（vlan_id） | 6.2 | os1-core01, os1-core02, tk1-core01, tk1-core02 |
 | 8 | fhrp_priority_primary | 110 | 01号機の優先度 | 1.1 / 6.2 | os1-core01, os1-core02, tk1-core01, tk1-core02 |
 | 9 | fhrp_preempt | True | プリエンプト | 1.1 / 6.2 | os1-core01, os1-core02, tk1-core01, tk1-core02 |
-| 10 | trunk_extra | [] | trunk に付ける追加コマンド | 1.1 / 10.1 | os1-core01, os1-core02, os1-fmacc01, os1-fmacc02, tk1-core01, tk1-core02, tk1-fnacc01, tk1-fnacc01-dup2, tk1-sr1acc01, tk1-sr1acc01-dup2, tk1-sr1acc02, tk1-sr1acc02-dup2 |
-| 11 | lag_mode | active | LAG モード（active=LACP, on=static） | 1.1 / R5 / 6.2 | os1-core01, os1-core02, os1-fmacc01, os1-fmacc02, tk1-core01, tk1-core02, tk1-fnacc01, tk1-fnacc01-dup2, tk1-mgmt01, tk1-mgmt02, tk1-sr1acc01, tk1-sr1acc01-dup2, tk1-sr1acc02, tk1-sr1acc02-dup2 |
+| 10 | aggregate_trunk | full | 集約 VLAN の trunk（full=払い出し単位があっても範囲全体を通す / unit=単位の機器へのリンクは <TBD>） | 1.1 / 5.4 / 6.6 G-4 | os1-core01, os1-core02, os1-fmacc01, os1-fmacc02, tk1-core01, tk1-core02, tk1-fnacc01, tk1-fnacc01-dup2, tk1-sr1acc01, tk1-sr1acc01-dup2, tk1-sr1acc02, tk1-sr1acc02-dup2 |
+| 11 | trunk_extra | [] | trunk に付ける追加コマンド | 1.1 / 10.1 | os1-core01, os1-core02, os1-fmacc01, os1-fmacc02, tk1-core01, tk1-core02, tk1-fnacc01, tk1-fnacc01-dup2, tk1-sr1acc01, tk1-sr1acc01-dup2, tk1-sr1acc02, tk1-sr1acc02-dup2 |
+| 12 | lag_mode | active | LAG モード（active=LACP, on=static） | 1.1 / R5 / 6.2 | os1-core01, os1-core02, os1-fmacc01, os1-fmacc02, tk1-core01, tk1-core02, tk1-fnacc01, tk1-fnacc01-dup2, tk1-mgmt01, tk1-mgmt02, tk1-sr1acc01, tk1-sr1acc01-dup2, tk1-sr1acc02, tk1-sr1acc02-dup2 |
 
 ## 6. 未確定値（TBD）一覧
 
@@ -2309,133 +2290,113 @@ end
 | 3 | os1-core01 | ip address <TBD:OFFICE_Fn_IP_os1-core01> <TBD:OFFICE_Fn_MASK> | <TBD:OFFICE_Fn_MASK> | IP 管理表 | 必須 |
 | 4 | os1-core01 | vrrp <TBD:OFFICE_Fn_VRRP_GROUP> address-family ipv4 | <TBD:OFFICE_Fn_VRRP_GROUP> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
 | 5 | os1-core01 | address <TBD:OFFICE_Fn_VIP> primary | <TBD:OFFICE_Fn_VIP> | IP 管理表 | 必須 |
-| 6 | os1-core01 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 7 | os1-core01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 8 | os1-core01 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 9 | os1-core02 | interface Vlan<TBD:OFFICE_Fn_VLAN_ID> | <TBD:OFFICE_Fn_VLAN_ID> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 10 | os1-core02 | ip address <TBD:OFFICE_Fn_IP_os1-core02> <TBD:OFFICE_Fn_MASK> | <TBD:OFFICE_Fn_IP_os1-core02> | IP 管理表 | 必須 |
-| 11 | os1-core02 | ip address <TBD:OFFICE_Fn_IP_os1-core02> <TBD:OFFICE_Fn_MASK> | <TBD:OFFICE_Fn_MASK> | IP 管理表 | 必須 |
-| 12 | os1-core02 | vrrp <TBD:OFFICE_Fn_VRRP_GROUP> address-family ipv4 | <TBD:OFFICE_Fn_VRRP_GROUP> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 13 | os1-core02 | address <TBD:OFFICE_Fn_VIP> primary | <TBD:OFFICE_Fn_VIP> | IP 管理表 | 必須 |
-| 14 | os1-core02 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 15 | os1-core02 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 16 | os1-core02 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 17 | os1-fmacc01 | ip address <TBD:MGMT_IP_os1-fmacc01> 255.255.255.0 | <TBD:MGMT_IP_os1-fmacc01> | IP 管理表 | 必須 |
-| 18 | os1-fmacc01 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 19 | os1-fmacc01 | switchport access vlan <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 20 | os1-fmacc01 | switchport access vlan <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 21 | os1-fmacc01 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 22 | os1-fmacc01 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 23 | os1-fmacc01 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 24 | os1-fmacc01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 25 | os1-fmacc01 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 26 | os1-fmacc02 | ip address <TBD:MGMT_IP_os1-fmacc02> 255.255.255.0 | <TBD:MGMT_IP_os1-fmacc02> | IP 管理表 | 必須 |
-| 27 | os1-fmacc02 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 28 | os1-fmacc02 | switchport access vlan <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 29 | os1-fmacc02 | switchport access vlan <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 30 | os1-fmacc02 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 31 | os1-fmacc02 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 32 | os1-fmacc02 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@os1-fmacc01> | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 33 | os1-fmacc02 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 34 | os1-fmacc02 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 35 | os1-fw01 | ip address <TBD:OS-INET_IP_os1-fw01> 255.255.255.128 | <TBD:OS-INET_IP_os1-fw01> | IP 管理表 | 必須 |
-| 36 | os1-fw01 | route outside 0.0.0.0 0.0.0.0 <TBD:Internet_GW> | <TBD:Internet_GW> | 回線契約（ISP 側 GW） | 必須 |
-| 37 | os1-fw01 | access-list OUTSIDE-IN extended <TBD:FW_POLICY> | <TBD:FW_POLICY> | セキュリティポリシー | 必須 |
-| 38 | os1-fw01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 39 | os1-rt01 | ip address <TBD:INTER-BLDG_IP_os1-rt01> 255.255.255.0 | <TBD:INTER-BLDG_IP_os1-rt01> | IP 管理表 | 必須 |
-| 40 | os1-rt01 | ip route 172.17.0.0 255.255.0.0 <TBD:INTER-BLDG_IP_tk1-rt01> | <TBD:INTER-BLDG_IP_tk1-rt01> | IP 管理表 | 必須 |
-| 41 | os1-rt01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 42 | os1-rt01 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 43 | tk1-core01 | interface Vlan<TBD:APx_PROD_VLAN_ID> | <TBD:APx_PROD_VLAN_ID> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 44 | tk1-core01 | ip address <TBD:APx_PROD_IP_tk1-core01> <TBD:APx_PROD_MASK> | <TBD:APx_PROD_IP_tk1-core01> | IP 管理表 | 必須 |
-| 45 | tk1-core01 | ip address <TBD:APx_PROD_IP_tk1-core01> <TBD:APx_PROD_MASK> | <TBD:APx_PROD_MASK> | IP 管理表 | 必須 |
-| 46 | tk1-core01 | vrrp <TBD:APx_PROD_VRRP_GROUP> address-family ipv4 | <TBD:APx_PROD_VRRP_GROUP> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 47 | tk1-core01 | address <TBD:APx_PROD_VIP> primary | <TBD:APx_PROD_VIP> | IP 管理表 | 必須 |
-| 48 | tk1-core01 | interface Vlan<TBD:APx_DEV_VLAN_ID> | <TBD:APx_DEV_VLAN_ID> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 49 | tk1-core01 | ip address <TBD:APx_DEV_IP_tk1-core01> <TBD:APx_DEV_MASK> | <TBD:APx_DEV_IP_tk1-core01> | IP 管理表 | 必須 |
-| 50 | tk1-core01 | ip address <TBD:APx_DEV_IP_tk1-core01> <TBD:APx_DEV_MASK> | <TBD:APx_DEV_MASK> | IP 管理表 | 必須 |
-| 51 | tk1-core01 | vrrp <TBD:APx_DEV_VRRP_GROUP> address-family ipv4 | <TBD:APx_DEV_VRRP_GROUP> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 52 | tk1-core01 | address <TBD:APx_DEV_VIP> primary | <TBD:APx_DEV_VIP> | IP 管理表 | 必須 |
-| 53 | tk1-core01 | interface Vlan<TBD:OFFICE_Fn_VLAN_ID> | <TBD:OFFICE_Fn_VLAN_ID> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 54 | tk1-core01 | ip address <TBD:OFFICE_Fn_IP_tk1-core01> <TBD:OFFICE_Fn_MASK> | <TBD:OFFICE_Fn_IP_tk1-core01> | IP 管理表 | 必須 |
-| 55 | tk1-core01 | ip address <TBD:OFFICE_Fn_IP_tk1-core01> <TBD:OFFICE_Fn_MASK> | <TBD:OFFICE_Fn_MASK> | IP 管理表 | 必須 |
-| 56 | tk1-core01 | vrrp <TBD:OFFICE_Fn_VRRP_GROUP> address-family ipv4 | <TBD:OFFICE_Fn_VRRP_GROUP> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 57 | tk1-core01 | address <TBD:OFFICE_Fn_VIP> primary | <TBD:OFFICE_Fn_VIP> | IP 管理表 | 必須 |
-| 58 | tk1-core01 | ip address <TBD:MGMT_IP_tk1-core01> 255.255.255.0 | <TBD:MGMT_IP_tk1-core01> | IP 管理表 | 必須 |
-| 59 | tk1-core01 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 60 | tk1-core01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 61 | tk1-core01 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 62 | tk1-core02 | interface Vlan<TBD:APx_PROD_VLAN_ID> | <TBD:APx_PROD_VLAN_ID> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 63 | tk1-core02 | ip address <TBD:APx_PROD_IP_tk1-core02> <TBD:APx_PROD_MASK> | <TBD:APx_PROD_IP_tk1-core02> | IP 管理表 | 必須 |
-| 64 | tk1-core02 | ip address <TBD:APx_PROD_IP_tk1-core02> <TBD:APx_PROD_MASK> | <TBD:APx_PROD_MASK> | IP 管理表 | 必須 |
-| 65 | tk1-core02 | vrrp <TBD:APx_PROD_VRRP_GROUP> address-family ipv4 | <TBD:APx_PROD_VRRP_GROUP> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 66 | tk1-core02 | address <TBD:APx_PROD_VIP> primary | <TBD:APx_PROD_VIP> | IP 管理表 | 必須 |
-| 67 | tk1-core02 | interface Vlan<TBD:APx_DEV_VLAN_ID> | <TBD:APx_DEV_VLAN_ID> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 68 | tk1-core02 | ip address <TBD:APx_DEV_IP_tk1-core02> <TBD:APx_DEV_MASK> | <TBD:APx_DEV_IP_tk1-core02> | IP 管理表 | 必須 |
-| 69 | tk1-core02 | ip address <TBD:APx_DEV_IP_tk1-core02> <TBD:APx_DEV_MASK> | <TBD:APx_DEV_MASK> | IP 管理表 | 必須 |
-| 70 | tk1-core02 | vrrp <TBD:APx_DEV_VRRP_GROUP> address-family ipv4 | <TBD:APx_DEV_VRRP_GROUP> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 71 | tk1-core02 | address <TBD:APx_DEV_VIP> primary | <TBD:APx_DEV_VIP> | IP 管理表 | 必須 |
-| 72 | tk1-core02 | interface Vlan<TBD:OFFICE_Fn_VLAN_ID> | <TBD:OFFICE_Fn_VLAN_ID> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 73 | tk1-core02 | ip address <TBD:OFFICE_Fn_IP_tk1-core02> <TBD:OFFICE_Fn_MASK> | <TBD:OFFICE_Fn_IP_tk1-core02> | IP 管理表 | 必須 |
-| 74 | tk1-core02 | ip address <TBD:OFFICE_Fn_IP_tk1-core02> <TBD:OFFICE_Fn_MASK> | <TBD:OFFICE_Fn_MASK> | IP 管理表 | 必須 |
-| 75 | tk1-core02 | vrrp <TBD:OFFICE_Fn_VRRP_GROUP> address-family ipv4 | <TBD:OFFICE_Fn_VRRP_GROUP> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 76 | tk1-core02 | address <TBD:OFFICE_Fn_VIP> primary | <TBD:OFFICE_Fn_VIP> | IP 管理表 | 必須 |
-| 77 | tk1-core02 | ip address <TBD:MGMT_IP_tk1-core02> 255.255.255.0 | <TBD:MGMT_IP_tk1-core02> | IP 管理表 | 必須 |
-| 78 | tk1-core02 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 79 | tk1-core02 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 80 | tk1-core02 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 81 | tk1-fnacc01 | ip address <TBD:MGMT_IP_tk1-fnacc01> 255.255.255.0 | <TBD:MGMT_IP_tk1-fnacc01> | IP 管理表 | 必須 |
-| 82 | tk1-fnacc01 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 83 | tk1-fnacc01 | switchport access vlan <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 84 | tk1-fnacc01 | switchport access vlan <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 85 | tk1-fnacc01 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 86 | tk1-fnacc01 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 87 | tk1-fnacc01 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 88 | tk1-fnacc01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 89 | tk1-fnacc01 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 90 | tk1-fnacc01-dup2 | ip address <TBD:MGMT_IP_tk1-fnacc01-dup2> 255.255.255.0 | <TBD:MGMT_IP_tk1-fnacc01-dup2> | IP 管理表 | 必須 |
-| 91 | tk1-fnacc01-dup2 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 92 | tk1-fnacc01-dup2 | switchport access vlan <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 93 | tk1-fnacc01-dup2 | switchport access vlan <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 94 | tk1-fnacc01-dup2 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 95 | tk1-fnacc01-dup2 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 96 | tk1-fnacc01-dup2 | switchport trunk allowed vlan 9,<TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
-| 97 | tk1-fnacc01-dup2 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 98 | tk1-fnacc01-dup2 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 99 | tk1-fw01 | ip address <TBD:TK-INET_IP_tk1-fw01> 255.255.255.128 | <TBD:TK-INET_IP_tk1-fw01> | IP 管理表 | 必須 |
-| 100 | tk1-fw01 | route outside 0.0.0.0 0.0.0.0 <TBD:Internet_GW> | <TBD:Internet_GW> | 回線契約（ISP 側 GW） | 必須 |
-| 101 | tk1-fw01 | access-list OUTSIDE-IN extended <TBD:FW_POLICY> | <TBD:FW_POLICY> | セキュリティポリシー | 必須 |
-| 102 | tk1-fw01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 103 | tk1-mgmt01 | ip address <TBD:MGMT_IP_tk1-mgmt01> 255.255.255.0 | <TBD:MGMT_IP_tk1-mgmt01> | IP 管理表 | 必須 |
-| 104 | tk1-mgmt01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 105 | tk1-mgmt01 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 106 | tk1-mgmt02 | ip address <TBD:MGMT_IP_tk1-mgmt02> 255.255.255.0 | <TBD:MGMT_IP_tk1-mgmt02> | IP 管理表 | 必須 |
-| 107 | tk1-mgmt02 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 108 | tk1-mgmt02 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 109 | tk1-rt01 | ip address <TBD:INTER-BLDG_IP_tk1-rt01> 255.255.255.0 | <TBD:INTER-BLDG_IP_tk1-rt01> | IP 管理表 | 必須 |
-| 110 | tk1-rt01 | ip route 172.18.0.0 255.255.0.0 <TBD:INTER-BLDG_IP_os1-rt01> | <TBD:INTER-BLDG_IP_os1-rt01> | IP 管理表 | 必須 |
-| 111 | tk1-rt01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 112 | tk1-rt01 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 113 | tk1-sr1acc01 | ip address <TBD:MGMT_IP_tk1-sr1acc01> 255.255.255.0 | <TBD:MGMT_IP_tk1-sr1acc01> | IP 管理表 | 必須 |
-| 114 | tk1-sr1acc01 | switchport access vlan <TBD:APx_PROD_VLAN> | <TBD:APx_PROD_VLAN> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 115 | tk1-sr1acc01 | switchport access vlan <TBD:APx_DEV_VLAN> | <TBD:APx_DEV_VLAN> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 116 | tk1-sr1acc01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 117 | tk1-sr1acc01 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 118 | tk1-sr1acc01-dup2 | ip address <TBD:MGMT_IP_tk1-sr1acc01-dup2> 255.255.255.0 | <TBD:MGMT_IP_tk1-sr1acc01-dup2> | IP 管理表 | 必須 |
-| 119 | tk1-sr1acc01-dup2 | switchport access vlan <TBD:APx_PROD_VLAN> | <TBD:APx_PROD_VLAN> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 120 | tk1-sr1acc01-dup2 | switchport access vlan <TBD:APx_DEV_VLAN> | <TBD:APx_DEV_VLAN> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 121 | tk1-sr1acc01-dup2 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 122 | tk1-sr1acc01-dup2 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 123 | tk1-sr1acc02 | ip address <TBD:MGMT_IP_tk1-sr1acc02> 255.255.255.0 | <TBD:MGMT_IP_tk1-sr1acc02> | IP 管理表 | 必須 |
-| 124 | tk1-sr1acc02 | switchport access vlan <TBD:APx_PROD_VLAN> | <TBD:APx_PROD_VLAN> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 125 | tk1-sr1acc02 | switchport access vlan <TBD:APx_DEV_VLAN> | <TBD:APx_DEV_VLAN> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 126 | tk1-sr1acc02 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 127 | tk1-sr1acc02 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 128 | tk1-sr1acc02-dup2 | ip address <TBD:MGMT_IP_tk1-sr1acc02-dup2> 255.255.255.0 | <TBD:MGMT_IP_tk1-sr1acc02-dup2> | IP 管理表 | 必須 |
-| 129 | tk1-sr1acc02-dup2 | switchport access vlan <TBD:APx_PROD_VLAN> | <TBD:APx_PROD_VLAN> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 130 | tk1-sr1acc02-dup2 | switchport access vlan <TBD:APx_DEV_VLAN> | <TBD:APx_DEV_VLAN> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
-| 131 | tk1-sr1acc02-dup2 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
-| 132 | tk1-sr1acc02-dup2 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 6 | os1-core01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 7 | os1-core01 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 8 | os1-core02 | interface Vlan<TBD:OFFICE_Fn_VLAN_ID> | <TBD:OFFICE_Fn_VLAN_ID> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 9 | os1-core02 | ip address <TBD:OFFICE_Fn_IP_os1-core02> <TBD:OFFICE_Fn_MASK> | <TBD:OFFICE_Fn_IP_os1-core02> | IP 管理表 | 必須 |
+| 10 | os1-core02 | ip address <TBD:OFFICE_Fn_IP_os1-core02> <TBD:OFFICE_Fn_MASK> | <TBD:OFFICE_Fn_MASK> | IP 管理表 | 必須 |
+| 11 | os1-core02 | vrrp <TBD:OFFICE_Fn_VRRP_GROUP> address-family ipv4 | <TBD:OFFICE_Fn_VRRP_GROUP> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 12 | os1-core02 | address <TBD:OFFICE_Fn_VIP> primary | <TBD:OFFICE_Fn_VIP> | IP 管理表 | 必須 |
+| 13 | os1-core02 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 14 | os1-core02 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 15 | os1-fmacc01 | ip address <TBD:MGMT_IP_os1-fmacc01> 255.255.255.0 | <TBD:MGMT_IP_os1-fmacc01> | IP 管理表 | 必須 |
+| 16 | os1-fmacc01 | switchport access vlan <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
+| 17 | os1-fmacc01 | switchport access vlan <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
+| 18 | os1-fmacc01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 19 | os1-fmacc01 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 20 | os1-fmacc02 | ip address <TBD:MGMT_IP_os1-fmacc02> 255.255.255.0 | <TBD:MGMT_IP_os1-fmacc02> | IP 管理表 | 必須 |
+| 21 | os1-fmacc02 | switchport access vlan <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
+| 22 | os1-fmacc02 | switchport access vlan <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | <TBD:OFFICE_Fn_VLAN@os1-fmacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
+| 23 | os1-fmacc02 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 24 | os1-fmacc02 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 25 | os1-fw01 | ip address <TBD:OS-INET_IP_os1-fw01> 255.255.255.128 | <TBD:OS-INET_IP_os1-fw01> | IP 管理表 | 必須 |
+| 26 | os1-fw01 | route outside 0.0.0.0 0.0.0.0 <TBD:Internet_GW> | <TBD:Internet_GW> | 回線契約（ISP 側 GW） | 必須 |
+| 27 | os1-fw01 | access-list OUTSIDE-IN extended <TBD:FW_POLICY> | <TBD:FW_POLICY> | セキュリティポリシー | 必須 |
+| 28 | os1-fw01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 29 | os1-rt01 | ip address <TBD:INTER-BLDG_IP_os1-rt01> 255.255.255.0 | <TBD:INTER-BLDG_IP_os1-rt01> | IP 管理表 | 必須 |
+| 30 | os1-rt01 | ip route 172.17.0.0 255.255.0.0 <TBD:INTER-BLDG_IP_tk1-rt01> | <TBD:INTER-BLDG_IP_tk1-rt01> | IP 管理表 | 必須 |
+| 31 | os1-rt01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 32 | os1-rt01 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 33 | tk1-core01 | interface Vlan<TBD:APx_PROD_VLAN_ID> | <TBD:APx_PROD_VLAN_ID> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 34 | tk1-core01 | ip address <TBD:APx_PROD_IP_tk1-core01> <TBD:APx_PROD_MASK> | <TBD:APx_PROD_IP_tk1-core01> | IP 管理表 | 必須 |
+| 35 | tk1-core01 | ip address <TBD:APx_PROD_IP_tk1-core01> <TBD:APx_PROD_MASK> | <TBD:APx_PROD_MASK> | IP 管理表 | 必須 |
+| 36 | tk1-core01 | vrrp <TBD:APx_PROD_VRRP_GROUP> address-family ipv4 | <TBD:APx_PROD_VRRP_GROUP> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 37 | tk1-core01 | address <TBD:APx_PROD_VIP> primary | <TBD:APx_PROD_VIP> | IP 管理表 | 必須 |
+| 38 | tk1-core01 | interface Vlan<TBD:APx_DEV_VLAN_ID> | <TBD:APx_DEV_VLAN_ID> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 39 | tk1-core01 | ip address <TBD:APx_DEV_IP_tk1-core01> <TBD:APx_DEV_MASK> | <TBD:APx_DEV_IP_tk1-core01> | IP 管理表 | 必須 |
+| 40 | tk1-core01 | ip address <TBD:APx_DEV_IP_tk1-core01> <TBD:APx_DEV_MASK> | <TBD:APx_DEV_MASK> | IP 管理表 | 必須 |
+| 41 | tk1-core01 | vrrp <TBD:APx_DEV_VRRP_GROUP> address-family ipv4 | <TBD:APx_DEV_VRRP_GROUP> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 42 | tk1-core01 | address <TBD:APx_DEV_VIP> primary | <TBD:APx_DEV_VIP> | IP 管理表 | 必須 |
+| 43 | tk1-core01 | interface Vlan<TBD:OFFICE_Fn_VLAN_ID> | <TBD:OFFICE_Fn_VLAN_ID> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 44 | tk1-core01 | ip address <TBD:OFFICE_Fn_IP_tk1-core01> <TBD:OFFICE_Fn_MASK> | <TBD:OFFICE_Fn_IP_tk1-core01> | IP 管理表 | 必須 |
+| 45 | tk1-core01 | ip address <TBD:OFFICE_Fn_IP_tk1-core01> <TBD:OFFICE_Fn_MASK> | <TBD:OFFICE_Fn_MASK> | IP 管理表 | 必須 |
+| 46 | tk1-core01 | vrrp <TBD:OFFICE_Fn_VRRP_GROUP> address-family ipv4 | <TBD:OFFICE_Fn_VRRP_GROUP> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 47 | tk1-core01 | address <TBD:OFFICE_Fn_VIP> primary | <TBD:OFFICE_Fn_VIP> | IP 管理表 | 必須 |
+| 48 | tk1-core01 | ip address <TBD:MGMT_IP_tk1-core01> 255.255.255.0 | <TBD:MGMT_IP_tk1-core01> | IP 管理表 | 必須 |
+| 49 | tk1-core01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 50 | tk1-core01 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 51 | tk1-core02 | interface Vlan<TBD:APx_PROD_VLAN_ID> | <TBD:APx_PROD_VLAN_ID> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 52 | tk1-core02 | ip address <TBD:APx_PROD_IP_tk1-core02> <TBD:APx_PROD_MASK> | <TBD:APx_PROD_IP_tk1-core02> | IP 管理表 | 必須 |
+| 53 | tk1-core02 | ip address <TBD:APx_PROD_IP_tk1-core02> <TBD:APx_PROD_MASK> | <TBD:APx_PROD_MASK> | IP 管理表 | 必須 |
+| 54 | tk1-core02 | vrrp <TBD:APx_PROD_VRRP_GROUP> address-family ipv4 | <TBD:APx_PROD_VRRP_GROUP> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 55 | tk1-core02 | address <TBD:APx_PROD_VIP> primary | <TBD:APx_PROD_VIP> | IP 管理表 | 必須 |
+| 56 | tk1-core02 | interface Vlan<TBD:APx_DEV_VLAN_ID> | <TBD:APx_DEV_VLAN_ID> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 57 | tk1-core02 | ip address <TBD:APx_DEV_IP_tk1-core02> <TBD:APx_DEV_MASK> | <TBD:APx_DEV_IP_tk1-core02> | IP 管理表 | 必須 |
+| 58 | tk1-core02 | ip address <TBD:APx_DEV_IP_tk1-core02> <TBD:APx_DEV_MASK> | <TBD:APx_DEV_MASK> | IP 管理表 | 必須 |
+| 59 | tk1-core02 | vrrp <TBD:APx_DEV_VRRP_GROUP> address-family ipv4 | <TBD:APx_DEV_VRRP_GROUP> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 60 | tk1-core02 | address <TBD:APx_DEV_VIP> primary | <TBD:APx_DEV_VIP> | IP 管理表 | 必須 |
+| 61 | tk1-core02 | interface Vlan<TBD:OFFICE_Fn_VLAN_ID> | <TBD:OFFICE_Fn_VLAN_ID> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 62 | tk1-core02 | ip address <TBD:OFFICE_Fn_IP_tk1-core02> <TBD:OFFICE_Fn_MASK> | <TBD:OFFICE_Fn_IP_tk1-core02> | IP 管理表 | 必須 |
+| 63 | tk1-core02 | ip address <TBD:OFFICE_Fn_IP_tk1-core02> <TBD:OFFICE_Fn_MASK> | <TBD:OFFICE_Fn_MASK> | IP 管理表 | 必須 |
+| 64 | tk1-core02 | vrrp <TBD:OFFICE_Fn_VRRP_GROUP> address-family ipv4 | <TBD:OFFICE_Fn_VRRP_GROUP> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 65 | tk1-core02 | address <TBD:OFFICE_Fn_VIP> primary | <TBD:OFFICE_Fn_VIP> | IP 管理表 | 必須 |
+| 66 | tk1-core02 | ip address <TBD:MGMT_IP_tk1-core02> 255.255.255.0 | <TBD:MGMT_IP_tk1-core02> | IP 管理表 | 必須 |
+| 67 | tk1-core02 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 68 | tk1-core02 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 69 | tk1-fnacc01 | ip address <TBD:MGMT_IP_tk1-fnacc01> 255.255.255.0 | <TBD:MGMT_IP_tk1-fnacc01> | IP 管理表 | 必須 |
+| 70 | tk1-fnacc01 | switchport access vlan <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
+| 71 | tk1-fnacc01 | switchport access vlan <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
+| 72 | tk1-fnacc01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 73 | tk1-fnacc01 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 74 | tk1-fnacc01-dup2 | ip address <TBD:MGMT_IP_tk1-fnacc01-dup2> 255.255.255.0 | <TBD:MGMT_IP_tk1-fnacc01-dup2> | IP 管理表 | 必須 |
+| 75 | tk1-fnacc01-dup2 | switchport access vlan <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
+| 76 | tk1-fnacc01-dup2 | switchport access vlan <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | <TBD:OFFICE_Fn_VLAN@tk1-fnacc01> | 設計ルール（単位ごとの VLAN 払い出し） | 必須 |
+| 77 | tk1-fnacc01-dup2 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 78 | tk1-fnacc01-dup2 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 79 | tk1-fw01 | ip address <TBD:TK-INET_IP_tk1-fw01> 255.255.255.128 | <TBD:TK-INET_IP_tk1-fw01> | IP 管理表 | 必須 |
+| 80 | tk1-fw01 | route outside 0.0.0.0 0.0.0.0 <TBD:Internet_GW> | <TBD:Internet_GW> | 回線契約（ISP 側 GW） | 必須 |
+| 81 | tk1-fw01 | access-list OUTSIDE-IN extended <TBD:FW_POLICY> | <TBD:FW_POLICY> | セキュリティポリシー | 必須 |
+| 82 | tk1-fw01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 83 | tk1-mgmt01 | ip address <TBD:MGMT_IP_tk1-mgmt01> 255.255.255.0 | <TBD:MGMT_IP_tk1-mgmt01> | IP 管理表 | 必須 |
+| 84 | tk1-mgmt01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 85 | tk1-mgmt01 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 86 | tk1-mgmt02 | ip address <TBD:MGMT_IP_tk1-mgmt02> 255.255.255.0 | <TBD:MGMT_IP_tk1-mgmt02> | IP 管理表 | 必須 |
+| 87 | tk1-mgmt02 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 88 | tk1-mgmt02 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 89 | tk1-rt01 | ip address <TBD:INTER-BLDG_IP_tk1-rt01> 255.255.255.0 | <TBD:INTER-BLDG_IP_tk1-rt01> | IP 管理表 | 必須 |
+| 90 | tk1-rt01 | ip route 172.18.0.0 255.255.0.0 <TBD:INTER-BLDG_IP_os1-rt01> | <TBD:INTER-BLDG_IP_os1-rt01> | IP 管理表 | 必須 |
+| 91 | tk1-rt01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 92 | tk1-rt01 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 93 | tk1-sr1acc01 | ip address <TBD:MGMT_IP_tk1-sr1acc01> 255.255.255.0 | <TBD:MGMT_IP_tk1-sr1acc01> | IP 管理表 | 必須 |
+| 94 | tk1-sr1acc01 | switchport access vlan <TBD:APx_PROD_VLAN> | <TBD:APx_PROD_VLAN> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 95 | tk1-sr1acc01 | switchport access vlan <TBD:APx_DEV_VLAN> | <TBD:APx_DEV_VLAN> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 96 | tk1-sr1acc01 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 97 | tk1-sr1acc01 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 98 | tk1-sr1acc01-dup2 | ip address <TBD:MGMT_IP_tk1-sr1acc01-dup2> 255.255.255.0 | <TBD:MGMT_IP_tk1-sr1acc01-dup2> | IP 管理表 | 必須 |
+| 99 | tk1-sr1acc01-dup2 | switchport access vlan <TBD:APx_PROD_VLAN> | <TBD:APx_PROD_VLAN> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 100 | tk1-sr1acc01-dup2 | switchport access vlan <TBD:APx_DEV_VLAN> | <TBD:APx_DEV_VLAN> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 101 | tk1-sr1acc01-dup2 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 102 | tk1-sr1acc01-dup2 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 103 | tk1-sr1acc02 | ip address <TBD:MGMT_IP_tk1-sr1acc02> 255.255.255.0 | <TBD:MGMT_IP_tk1-sr1acc02> | IP 管理表 | 必須 |
+| 104 | tk1-sr1acc02 | switchport access vlan <TBD:APx_PROD_VLAN> | <TBD:APx_PROD_VLAN> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 105 | tk1-sr1acc02 | switchport access vlan <TBD:APx_DEV_VLAN> | <TBD:APx_DEV_VLAN> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 106 | tk1-sr1acc02 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 107 | tk1-sr1acc02 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 108 | tk1-sr1acc02-dup2 | ip address <TBD:MGMT_IP_tk1-sr1acc02-dup2> 255.255.255.0 | <TBD:MGMT_IP_tk1-sr1acc02-dup2> | IP 管理表 | 必須 |
+| 109 | tk1-sr1acc02-dup2 | switchport access vlan <TBD:APx_PROD_VLAN> | <TBD:APx_PROD_VLAN> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 110 | tk1-sr1acc02-dup2 | switchport access vlan <TBD:APx_DEV_VLAN> | <TBD:APx_DEV_VLAN> | 設計ルール（VLAN ID / VRRP グループ） | 必須 |
+| 111 | tk1-sr1acc02-dup2 | ntp server <TBD:NTP_SERVER> | <TBD:NTP_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
+| 112 | tk1-sr1acc02-dup2 | logging host <TBD:SYSLOG_SERVER> | <TBD:SYSLOG_SERVER> | 運用設計（管理サーバーの IP） | 必須 |
 
 **決める情報源ごとのまとめ**
 
@@ -2452,42 +2413,22 @@ end
 |---|---|---|---|---|---|
 | 1 | os1-core01 | Po1 | DMZ、COMMON、OFFICE_Fn、MGMT | EXT（VLAN2）を追加 | L-07 / X-04 図の描き漏れを補完（6.6） |
 | 2 | os1-core02 | Po1 | DMZ、COMMON、OFFICE_Fn、MGMT | EXT（VLAN2）を追加 | L-07 / X-04 図の描き漏れを補完（6.6） |
-| 3 | os1-core02 | Gi0/1 | OFFICE_Fn(300-399), MGMT(9) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@os1-fmacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 4 | tk1-core02 | Te0/7 | OFFICE_Fn(300-399), MGMT(9) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 5 | tk1-core01 | Te0/7 | OFFICE_Fn(300-399), MGMT(9) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 6 | os1-core01 | Te0/5 | OFFICE_Fn(300-399), MGMT(9) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@os1-fmacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 7 | tk1-sr1acc01 | Te0/4 | APx_PROD(100-199) | 100-199 の範囲 → <TBD:APx_PROD_VLAN>（access に範囲は書けない） | 5.4 集約 VLAN の扱い |
-| 8 | tk1-sr1acc01 | Te0/10 | APx_DEV(200-299) | 200-299 の範囲 → <TBD:APx_DEV_VLAN>（access に範囲は書けない） | 5.4 集約 VLAN の扱い |
-| 9 | tk1-fnacc01 | Gi0/1 | OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 10 | tk1-fnacc01 | Gi0/24 | MGMT(9), OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 11 | tk1-fnacc01 | Gi0/23 | MGMT(9), OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 12 | tk1-fnacc01 | Te0/1 | MGMT(9), OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 13 | tk1-fnacc01 | Gi0/3-20 | OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 14 | tk1-fnacc01 | Po1 | MGMT(9), OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 15 | tk1-sr1acc02 | Te0/4 | APx_PROD(100-199) | 100-199 の範囲 → <TBD:APx_PROD_VLAN>（access に範囲は書けない） | 5.4 集約 VLAN の扱い |
-| 16 | tk1-sr1acc02 | Te0/10 | APx_DEV(200-299) | 200-299 の範囲 → <TBD:APx_DEV_VLAN>（access に範囲は書けない） | 5.4 集約 VLAN の扱い |
-| 17 | tk1-sr1acc01-dup2 | Te0/4 | APx_PROD(100-199) | 100-199 の範囲 → <TBD:APx_PROD_VLAN>（access に範囲は書けない） | 5.4 集約 VLAN の扱い |
-| 18 | tk1-sr1acc01-dup2 | Te0/10 | APx_DEV(200-299) | 200-299 の範囲 → <TBD:APx_DEV_VLAN>（access に範囲は書けない） | 5.4 集約 VLAN の扱い |
-| 19 | tk1-sr1acc02-dup2 | Te0/4 | APx_PROD(100-199) | 100-199 の範囲 → <TBD:APx_PROD_VLAN>（access に範囲は書けない） | 5.4 集約 VLAN の扱い |
-| 20 | tk1-sr1acc02-dup2 | Te0/10 | APx_DEV(200-299) | 200-299 の範囲 → <TBD:APx_DEV_VLAN>（access に範囲は書けない） | 5.4 集約 VLAN の扱い |
-| 21 | tk1-fnacc01-dup2 | Gi0/1 | OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 22 | tk1-fnacc01-dup2 | Te0/1 | MGMT(9), OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 23 | tk1-fnacc01-dup2 | Gi0/3-20 | OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 24 | tk1-fnacc01-dup2 | Gi0/23 | MGMT(9), OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 25 | tk1-fnacc01-dup2 | Gi0/24 | MGMT(9), OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 26 | tk1-fnacc01-dup2 | Po1 | MGMT(9), OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 27 | os1-fmacc01 | Gi0/1 | OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@os1-fmacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 28 | os1-fmacc01 | Gi0/24 | MGMT(9), OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@os1-fmacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 29 | os1-fmacc01 | Gi0/23 | MGMT(9), OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@os1-fmacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 30 | os1-fmacc01 | Te0/1 | MGMT(9), OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@os1-fmacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 31 | os1-fmacc01 | Gi0/3-20 | OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@os1-fmacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 32 | os1-fmacc01 | Po1 | MGMT(9), OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@os1-fmacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 33 | os1-fmacc02 | Gi0/1 | OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@os1-fmacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 34 | os1-fmacc02 | Te0/1 | MGMT(9), OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@os1-fmacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 35 | os1-fmacc02 | Gi0/3-20 | OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@os1-fmacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 36 | os1-fmacc02 | Gi0/23 | MGMT(9), OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@os1-fmacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 37 | os1-fmacc02 | Gi0/24 | MGMT(9), OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@os1-fmacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
-| 38 | os1-fmacc02 | Po1 | MGMT(9), OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@os1-fmacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
+| 3 | tk1-sr1acc01 | Te0/4 | APx_PROD(100-199) | 100-199 の範囲 → <TBD:APx_PROD_VLAN>（access に範囲は書けない） | 5.4 集約 VLAN の扱い |
+| 4 | tk1-sr1acc01 | Te0/10 | APx_DEV(200-299) | 200-299 の範囲 → <TBD:APx_DEV_VLAN>（access に範囲は書けない） | 5.4 集約 VLAN の扱い |
+| 5 | tk1-fnacc01 | Gi0/1 | OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
+| 6 | tk1-fnacc01 | Gi0/3-20 | OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
+| 7 | tk1-sr1acc02 | Te0/4 | APx_PROD(100-199) | 100-199 の範囲 → <TBD:APx_PROD_VLAN>（access に範囲は書けない） | 5.4 集約 VLAN の扱い |
+| 8 | tk1-sr1acc02 | Te0/10 | APx_DEV(200-299) | 200-299 の範囲 → <TBD:APx_DEV_VLAN>（access に範囲は書けない） | 5.4 集約 VLAN の扱い |
+| 9 | tk1-sr1acc01-dup2 | Te0/4 | APx_PROD(100-199) | 100-199 の範囲 → <TBD:APx_PROD_VLAN>（access に範囲は書けない） | 5.4 集約 VLAN の扱い |
+| 10 | tk1-sr1acc01-dup2 | Te0/10 | APx_DEV(200-299) | 200-299 の範囲 → <TBD:APx_DEV_VLAN>（access に範囲は書けない） | 5.4 集約 VLAN の扱い |
+| 11 | tk1-sr1acc02-dup2 | Te0/4 | APx_PROD(100-199) | 100-199 の範囲 → <TBD:APx_PROD_VLAN>（access に範囲は書けない） | 5.4 集約 VLAN の扱い |
+| 12 | tk1-sr1acc02-dup2 | Te0/10 | APx_DEV(200-299) | 200-299 の範囲 → <TBD:APx_DEV_VLAN>（access に範囲は書けない） | 5.4 集約 VLAN の扱い |
+| 13 | tk1-fnacc01-dup2 | Gi0/1 | OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
+| 14 | tk1-fnacc01-dup2 | Gi0/3-20 | OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@tk1-fnacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
+| 15 | os1-fmacc01 | Gi0/1 | OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@os1-fmacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
+| 16 | os1-fmacc01 | Gi0/3-20 | OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@os1-fmacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
+| 17 | os1-fmacc02 | Gi0/1 | OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@os1-fmacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
+| 18 | os1-fmacc02 | Gi0/3-20 | OFFICE_Fn(300-399) | 300-399 の範囲 → <TBD:OFFICE_Fn_VLAN@os1-fmacc01>（払い出し単位） | 5.4 集約 VLAN の扱い |
 
 理由の記載が無い差分: なし
 
@@ -2511,7 +2452,7 @@ end
 | V-02 | 同じセグメント名で VLAN ID が違う | 該当なし |
 | V-03 | ラベルの無い横線・横線につながらないラベル | 該当あり（R-031） |
 | V-04 | リンク両端の VLAN 所属の不一致 | 該当なし |
-| V-05 | VLAN の通り道の断絶 | 該当あり（R-056） |
+| V-05 | VLAN の通り道の断絶 | 該当なし |
 | V-06 | L2 ループ | 該当あり（R-032, R-033, R-034, R-035, R-036, R-037） |
 | V-07 | VRRP グループ番号の制約 | 該当あり（R-038, R-039, R-040） |
 | V-08 | VLAN の孤立（自己点検） | 該当なし |
@@ -2535,7 +2476,7 @@ end
 | M-02 | 管理経路の単一障害点 | 該当なし |
 | M-03 | OOB とインバンドの混在 | 該当あり（R-045） |
 | M-04 | 管理サービスの所在 | 該当あり（R-046） |
-| X-01 | 合成図と論理構成図のセグメント一致 | 該当あり（R-041, R-042, R-057） |
+| X-01 | 合成図と論理構成図のセグメント一致 | 該当あり（R-041, R-042, R-056） |
 | X-02 | 合成図と物理構成図の機器・結線の一致 | 対象外（物理構成図ページの指定なし） |
 | X-03 | カラー版とモノクロ版のラベル差分 | 対象外（カラー版だけで処理する設定（D12）） |
 | X-04 | 拠点間の同種構成の差分 | 該当あり（R-005） |

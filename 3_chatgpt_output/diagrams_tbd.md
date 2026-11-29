@@ -14,13 +14,13 @@
 | os1-core01 | 65 | ip helper-address \<TBD:OFFICE_DHCP_SERVER> | \<TBD:OFFICE_DHCP_SERVER> | VLAN/IPの割当表、VRRP・DHCP設計 | 必須 |
 | os1-core01 | 66 | vrrp \<TBD:OFFICE_VRID> address-family ipv4 | \<TBD:OFFICE_VRID> | VLAN/IPの割当表、VRRP・DHCP設計 | 必須 |
 | os1-core01 | 67 | address \<TBD:OFFICE_VIP> primary | \<TBD:OFFICE_VIP> | VLAN/IPの割当表、VRRP・DHCP設計 | 必須 |
-| os1-core01 | 116 | switchport trunk allowed vlan 9,\<TBD:VLAN_OFFICE_OS_FM> | \<TBD:VLAN_OFFICE_OS_FM> | VLAN/IPの割当表、VRRP・DHCP設計 | 必須 |
+| os1-core01 | 117 | switchport trunk allowed vlan 9,\<TBD:VLAN_OFFICE_OS_FM> | \<TBD:VLAN_OFFICE_OS_FM> | VLAN/IPの割当表、VRRP・DHCP設計 | 必須 |
 | os1-core02 | 58 | interface Vlan\<TBD:OFFICE_VLAN_ID> | \<TBD:OFFICE_VLAN_ID> | VLAN/IPの割当表、VRRP・DHCP設計 | 必須 |
 | os1-core02 | 59 | ip address \<TBD:OFFICE_LOCAL_IP_2> 255.255.255.0 | \<TBD:OFFICE_LOCAL_IP_2> | VLAN/IPの割当表、VRRP・DHCP設計 | 必須 |
 | os1-core02 | 61 | ip helper-address \<TBD:OFFICE_DHCP_SERVER> | \<TBD:OFFICE_DHCP_SERVER> | VLAN/IPの割当表、VRRP・DHCP設計 | 必須 |
 | os1-core02 | 62 | vrrp \<TBD:OFFICE_VRID> address-family ipv4 | \<TBD:OFFICE_VRID> | VLAN/IPの割当表、VRRP・DHCP設計 | 必須 |
 | os1-core02 | 63 | address \<TBD:OFFICE_VIP> primary | \<TBD:OFFICE_VIP> | VLAN/IPの割当表、VRRP・DHCP設計 | 必須 |
-| os1-core02 | 79 | switchport trunk allowed vlan 9,\<TBD:VLAN_OFFICE_OS_FM> | \<TBD:VLAN_OFFICE_OS_FM> | VLAN/IPの割当表、VRRP・DHCP設計 | 必須 |
+| os1-core02 | 80 | switchport trunk allowed vlan 9,\<TBD:VLAN_OFFICE_OS_FM> | \<TBD:VLAN_OFFICE_OS_FM> | VLAN/IPの割当表、VRRP・DHCP設計 | 必須 |
 | os1-fmacc01 | 9 | vlan \<TBD:VLAN_OFFICE_OS_FM> | \<TBD:VLAN_OFFICE_OS_FM> | VLAN/IPの割当表、VRRP・DHCP設計 | 必須 |
 | os1-fmacc01 | 12 | ip address \<TBD:VLAN9_MANAGEMENT_IP> 255.255.255.0 | \<TBD:VLAN9_MANAGEMENT_IP> | VLAN9のIP管理表 | 必須 |
 | os1-fmacc01 | 19 | switchport trunk allowed vlan 9,\<TBD:VLAN_OFFICE_OS_FM> | \<TBD:VLAN_OFFICE_OS_FM> | VLAN/IPの割当表、VRRP・DHCP設計 | 必須 |

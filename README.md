@@ -30,7 +30,7 @@ flowchart LR
 | ├ `tools/drawio_nwdiag_extract.py` | drawio から機器・結線・VLAN 所属・警告を抜き出す補助ツール |
 | └ `example_BPDF/` | 指摘一覧の書式の作例（19 件） |
 | `3_chatgpt_output/` | ChatGPT がナレッジ v1.1 と図から生成したコンフィグ 18 台、変換レポート、指摘一覧（24 件）、TBD 一覧 |
-| `4_nwdiag2cfg_output/` | nwdiag2cfg 0.1.0 の出力（`diagrams/` 以下）。コンフィグ 18 台、`configs.md`、`review.md` / `review.csv`（ERROR 4・WARN 38・INFO 16 件） |
+| `4_nwdiag2cfg_output/` | nwdiag2cfg 0.2.0（ナレッジ v1.2.1 準拠）の出力（`diagrams/` 以下）。コンフィグ 18 台、`configs.md`、`review.md` / `review.csv`（ERROR 5・WARN 37・INFO 15 件）。0.1.0（v1.1 準拠）の出力は git の履歴にある |
 
 ## nwdiag2cfg との関係
 
@@ -46,11 +46,14 @@ nwdiag2cfg/bin/nwdiag2cfg -f 4_nwdiag2cfg_output/diagrams.drawio.svg \
   -t 物理・論理合成図_4C --aux-tab 論理構成図_4C -o 4_nwdiag2cfg_output/diagrams
 ```
 
-既定値ファイル（`-p`）は指定していないので、設計判断はすべてナレッジ v1.1 の既定値です（LACP active、VRRPv3、01号機の優先度 110 など）。
+既定値ファイル（`-p`）は指定していないので、設計判断はすべてナレッジ v1.2.1 の既定値です（LACP active、VRRPv3、01号機の優先度 110、設計原則 G-1〜G-3 など）。
+なお、`2_…/` にあるナレッジは v1.1 で、nwdiag2cfg 0.2.0 が準拠している v1.2.1 はこのリポジトリには含めていません。
 
 ### 3通りの結果を見比べるときの注意
 
-- **大阪コアの Po1**: 書き起こし（`2_…/図からコンフィグ書き起こし_トライアル.md`）は VLAN2 を通していますが、これは誤りです。未接続の線（cell `-119`）は EXT の横線と GRT をつなぐ線で、Po1 とは関係がありません。正しくは `9-11,300-399` で、ChatGPT と nwdiag2cfg はどちらもこの値になっています。書き起こしの文書は修正していません。
+- **大阪コアの Po1**: 図の Po1 には EXT（VLAN2）の所属線がありませんが、これは図の描き漏れです。大阪のコアも EXT で VRRP を組んでおり、Po1 に VLAN2 が無いと VRRP の通知は FW・RT 経由でしか届きません。ナレッジ v1.2.1 では、こうした描き漏れを設計原則（6.6：L2 スイッチングはコアが担う、拠点間で方針をそろえる）に照らして補います。
+  - 書き起こし（`2_…/`）と nwdiag2cfg 0.2.0（`4_…/`）は `2,9-11,300-399` で、nwdiag2cfg は補った行に `! WARN R-005 図の描き漏れを補完: …` を付けています。
+  - ChatGPT（`3_…/`、ナレッジ v1.1）と nwdiag2cfg 0.1.0 は、図のとおり `9-11,300-399` にしていました。
 - **名前が重複している機器**: 図では Rack2 のアクセス SW が `tk1-sr1acc01/02`、フロア SW が2台とも `tk1-fnacc01` になっています。ChatGPT は推測で `tk1-sr2acc01/02`・`tk1-fnacc02` と名前を付け直しました。nwdiag2cfg は図の名前を残して `-dup2` を付け（例: `tk1-sr1acc01-dup2`）、N-01 の指摘を出します。
 - **作例 `example_BPDF/`**: 同じ図の指摘なので、この図を AI に変換させるときに作例を一緒に読ませると、独立した評価になりません。書式の参考として使ってください。
 - **既定値の違い**: ChatGPT と nwdiag2cfg の差の多くは、LAG モード・VRRP の書式・優先度などの既定値の選び方によるものです。どちらの出力にも、変換レポートに「既定値を使った項目」が載っています。
